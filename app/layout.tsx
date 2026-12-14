@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Archivo, Poppins } from "next/font/google";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
@@ -115,6 +116,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
         </div>
       </body>
+      {process.env.NEXT_PUBLIC_GTM_ID && (
+        <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
+      )}
     </html>
   );
 }
