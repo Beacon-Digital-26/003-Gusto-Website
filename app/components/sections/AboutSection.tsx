@@ -39,7 +39,16 @@ export function AboutSection() {
           </h2>
           <div className="mt-6 space-y-5 text-center text-[18px] font-light leading-[1.7] text-black lg:ml-auto lg:max-w-xl lg:text-right">
             <p>
-              Gusto is a trash bag brand by Heng Heng Plastic Trading. We make
+              Gusto is a trash bag brand by{" "}
+              <a
+                href="https://www.henghengplastic.com.my/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-4 transition-colors hover:text-gusto-orange hover:underline"
+              >
+                Heng Heng Plastic Trading
+              </a>
+              . We make
               strong, reliable bags built to handle everyday household and
               commercial waste without tearing or leaking.
             </p>

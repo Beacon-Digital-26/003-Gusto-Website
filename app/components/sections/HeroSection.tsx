@@ -46,7 +46,15 @@ function Hero() {
             Tough
           </h1>
           <p className="mt-6 text-base text-white/80 sm:text-lg">
-            Technology & formulation by Heng Heng Plastic Trading Malaysia
+            Technology & formulation by{" "}
+            <a
+              href="https://www.henghengplastic.com.my/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              Heng Heng Plastic Trading Malaysia
+            </a>
           </p>
           <Link
             href="/#products"

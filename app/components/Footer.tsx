@@ -112,7 +112,16 @@ export function Footer() {
 
       <div className="flex flex-col gap-3 border-t border-white/10 py-5 text-[10px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
         <p>
-          &copy; 2026 Heng Heng Plastic Trading Malaysia. All Rights Reserved.
+          &copy; 2026{" "}
+          <a
+            href="https://www.henghengplastic.com.my/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            Heng Heng Plastic Trading Malaysia
+          </a>
+          . All Rights Reserved.
         </p>
         <p className="uppercase tracking-[0.16em] text-white/80">
           Powered by Beacon Studio
