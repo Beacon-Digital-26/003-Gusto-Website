@@ -6,6 +6,7 @@ import {
   LayersIcon,
   MoneyBagIcon,
 } from "../Icons";
+import { HeroRoll3D } from "../HeroRoll3D";
 import { ImageSlot } from "../ImageSlot";
 import { Reveal } from "../Reveal";
 import { images, type IconComponent } from "../../lib/site-data";
@@ -60,12 +61,9 @@ function Hero() {
           delay={150}
           className="relative z-10 flex justify-center md:absolute md:right-[-4%] md:top-1/2 md:w-[min(608.24px,50vw)] md:-translate-y-[calc(50%+5px)] lg:-translate-x-[100px] md:justify-end"
         >
-          <ImageSlot
-            src={images.heroProduct}
+          <HeroRoll3D
             alt="Gusto Pro heavy duty garbage bag roll"
-            label="Hero product image"
             sizes="(min-width: 768px) 609px, 300px"
-            preload
             className="aspect-[608.24/722.41] w-[300px] max-w-full drop-shadow-2xl md:w-[min(608.24px,50vw)]"
           />
         </Reveal>

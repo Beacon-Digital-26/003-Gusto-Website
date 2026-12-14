@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { images } from "../lib/site-data";
 import { CloseIcon, MenuIcon } from "./Icons";
 
@@ -14,11 +15,20 @@ const navLinks = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Next.js won't scroll when only the hash changes back to "/".
+  function scrollToTopIfHome(event: MouseEvent<HTMLAnchorElement>) {
+    if (pathname !== "/") return;
+    event.preventDefault();
+    setActiveSection("home");
+    window.history.pushState(null, "", "/");
+    window.scrollTo({ top: 0 });
+  }
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -84,7 +94,15 @@ export function Navbar() {
       }}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-2 px-3 sm:h-22 sm:gap-6 sm:px-6 md:px-8 lg:px-10">
-        <Link href="/" aria-label="Gusto Pro home" className="shrink-0" onClick={() => setMenuOpen(false)}>
+        <Link
+          href="/"
+          aria-label="Gusto Pro home"
+          className="shrink-0"
+          onClick={(event) => {
+            setMenuOpen(false);
+            scrollToTopIfHome(event);
+          }}
+        >
           <Image
             src={images.logo}
             alt="Gusto Pro"
@@ -118,9 +136,10 @@ export function Navbar() {
               key={link.id}
               href={link.href}
               aria-current={isActive ? "page" : undefined}
-              onClick={() => {
+              onClick={(event) => {
                 setActiveSection(link.id);
                 setMenuOpen(false);
+                if (link.id === "home") scrollToTopIfHome(event);
               }}
               className="group font-wide whitespace-nowrap px-3 py-3 text-center text-sm font-semibold uppercase text-gusto-navy transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gusto-orange md:text-xs lg:px-4 lg:text-sm"
             >
