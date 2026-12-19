@@ -53,16 +53,16 @@ export const products: {
   large?: boolean;
   // Regular (not flash-sale) price per roll in RM, from the Gusto Shopee
   // listing on 20 Dec 2026. Products without a price get no `offers` in the
-  // structured data, so keep these in step with Shopee. S and XL only showed
-  // "Shopee Lagi Murah" promo prices (RM0.00 / RM0.02), so they are left out
-  // until the regular price is known.
+  // structured data, so keep these in step with Shopee. S and L prices were
+  // given by Lengzai on 20 Dec 2026; XL only showed a "Shopee Lagi Murah"
+  // promo price (RM0.02), so it is left out until the regular price is known.
   price?: number;
   // false when the size is sold out on Shopee (structured data says OutOfStock).
   inStock?: boolean;
 }[] = [
-  { size: "S", dimensions: "19 x 22 inch", bagsPerRoll: 20, image: "/images/s-product.png" },
+  { size: "S", dimensions: "19 x 22 inch", bagsPerRoll: 20, image: "/images/s-product.png", price: 3.3 },
   { size: "M", dimensions: "22 x 34 inch", bagsPerRoll: 20, image: "/images/m-product.png", imageClassName: "object-cover scale-[1.12]", price: 3.72 },
-  { size: "L", dimensions: "28 x 35 inch", bagsPerRoll: 20, image: "/images/l-product.png", imageClassName: "object-cover scale-[1.12]", price: 5.7, inStock: false },
+  { size: "L", dimensions: "28 x 35 inch", bagsPerRoll: 20, image: "/images/l-product.png", imageClassName: "object-cover scale-[1.12]", price: 6.55, inStock: false },
   {
     size: "XL",
     dimensions: "32 x 39 inch",
