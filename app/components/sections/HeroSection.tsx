@@ -28,6 +28,10 @@ function Hero() {
     >
       <div
         aria-hidden="true"
+        // rtl anchors the words to the right edge, so when the web font
+        // replaces the fallback font the text grows leftwards from a fixed
+        // start point instead of shifting (this text alone caused CLS 0.32).
+        dir="rtl"
         className="font-display pointer-events-none absolute inset-y-0 right-0 flex select-none flex-col justify-center pr-[2vw] text-right text-[233px] leading-[0.85] md:text-[160px] lg:text-[233px] tracking-[14%] text-white/15"
       >
         <span>GUSTO</span>
@@ -37,6 +41,9 @@ function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-32 pt-[75px] sm:px-8 lg:px-10 md:grid-cols-2 md:pb-40 md:pt-[91px]">
         <Reveal className="relative z-10 md:col-start-1 xl:-ml-[50px]">
           <h1 className="font-display text-6xl leading-[90px] text-white uppercase sm:text-7xl lg:text-8xl xl:text-[7.5rem]">
+            <span className="mb-4 block font-wide text-xs font-semibold leading-snug tracking-[0.14em] sm:text-sm xl:text-base">
+              Gusto Pro Heavy Duty Garbage Bags
+            </span>
             Trash
             <br />
             Bag
@@ -58,7 +65,7 @@ function Hero() {
           </p>
           <Link
             href="/#products"
-            className="mt-8 inline-flex h-[56px] w-[231px] items-center justify-center gap-2 rounded-full bg-gusto-orange-dark font-wide text-sm font-semibold uppercase text-white shadow-lg shadow-orange-900/20 transition hover:-translate-y-0.5 hover:bg-[#e04f00] md:text-xs lg:text-sm"
+            className="mt-8 inline-flex h-[56px] w-[231px] items-center justify-center gap-2 rounded-full bg-gusto-orange-dark font-wide text-sm font-semibold uppercase text-white shadow-lg shadow-orange-900/20 transition hover:-translate-y-0.5 hover:bg-[#a63a00] md:text-xs lg:text-sm"
           >
             Shop Gusto Now
             <ArrowRightIcon className="size-4" />

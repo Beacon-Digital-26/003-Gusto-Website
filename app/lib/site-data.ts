@@ -28,6 +28,9 @@ export const site = {
     "Heng Heng Plastic Trading",
   ],
   shopeeUrl: "https://my.shp.ee/FnGHdEFP",
+  // Full Shopee listing address (the short link above redirects here). Used as
+  // the offer URL in the Product structured data.
+  shopeeProductUrl: "https://shopee.com.my/product/243918069/7049730518",
   instagramUrl: "https://www.instagram.com/henghengplastictrading/",
 };
 
@@ -48,6 +51,10 @@ export const products: {
   imageClassName?: string;
   frameClassName?: string;
   large?: boolean;
+  // Price per roll in RM, copied from the Gusto Shopee listing. Products
+  // without a price get no `offers` in the structured data, so keep these
+  // in step with Shopee.
+  price?: number;
 }[] = [
   { size: "S", dimensions: "19 x 22 inch", bagsPerRoll: 20, image: "/images/s-product.png" },
   { size: "M", dimensions: "22 x 34 inch", bagsPerRoll: 20, image: "/images/m-product.png", imageClassName: "object-cover scale-[1.12]" },
@@ -220,7 +227,7 @@ export const contact = {
   phoneHref: "tel:+60129225233",
   email: "henghengplastictrading@gmail.com",
   hqAddress:
-    "No. 2, 2A, 3, 3A, 4, 4A, 6 Lot 5440,\nPersimpangan, Jalan Lencong Barat,\nTandop, 05400 Alor Setar,\nKedah",
+    "No. 2, 2A, 3, 3A, 4, 4A, 6 Lot 5440,\nPersimpangan, Jalan Taman Jeliti,\nTandop, 05400 Alor Setar,\nKedah",
 };
 
 export const socials: { label: string; href: string; icon: IconComponent }[] = [
@@ -248,7 +255,7 @@ export const locations: Location[] = [
     branch: "Headquarters",
     address: contact.hqAddress,
     streetAddress:
-      "No. 2, 2A, 3, 3A, 4, 4A, 6 Lot 5440, Persimpangan, Jalan Lencong Barat, Tandop",
+      "No. 2, 2A, 3, 3A, 4, 4A, 6 Lot 5440, Persimpangan, Jalan Taman Jeliti, Tandop",
     locality: "Alor Setar",
     postalCode: "05400",
   },
@@ -282,8 +289,20 @@ export const locations: Location[] = [
   },
 ];
 
-export const businessHours = [
-  { day: "Mon - Fri", hours: "8:30 AM - 5:30 PM" },
-  { day: "Sat", hours: "8:30 AM - 1:00 PM" },
-  { day: "Sun & PH", hours: "Closed" },
-];
+// Matches the Heng Heng HQ Google Business Profile (open daily). Keep
+// `openingHours` below in step: it feeds the LocalBusiness JSON-LD.
+export const businessHours = [{ day: "Mon - Sun", hours: "9:00 AM - 5:45 PM" }];
+
+export const openingHours = {
+  days: [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+  ],
+  opens: "09:00",
+  closes: "17:45",
+};

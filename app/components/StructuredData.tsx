@@ -1,4 +1,11 @@
-import { contact, images, locations, products, site } from "../lib/site-data";
+import {
+  contact,
+  images,
+  locations,
+  openingHours,
+  products,
+  site,
+} from "../lib/site-data";
 
 const absolute = (path: string) => new URL(path, site.url).toString();
 
@@ -62,15 +69,9 @@ const jsonLd = {
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "08:30",
-          closes: "17:30",
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: "Saturday",
-          opens: "08:30",
-          closes: "13:00",
+          dayOfWeek: openingHours.days,
+          opens: openingHours.opens,
+          closes: openingHours.closes,
         },
       ],
     },
@@ -101,6 +102,17 @@ const jsonLd = {
         description: `Size ${product.size}, ${product.dimensions}, ${product.bagsPerRoll} bags per roll.`,
         ...(product.image && { image: absolute(product.image) }),
         brand: { "@type": "Brand", name: site.name },
+        ...(product.price !== undefined && {
+          offers: {
+            "@type": "Offer",
+            url: site.shopeeProductUrl,
+            price: product.price.toFixed(2),
+            priceCurrency: "MYR",
+            availability: "https://schema.org/InStock",
+            itemCondition: "https://schema.org/NewCondition",
+            seller: { "@id": organizationId },
+          },
+        }),
       })),
     },
   ],

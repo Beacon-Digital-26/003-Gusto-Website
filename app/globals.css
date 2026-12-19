@@ -9,7 +9,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-gusto-orange: #ff7a00;
-  --color-gusto-orange-dark: #f05a00;
+  /* Dark enough for white button text (4.8:1, WCAG AA). */
+  --color-gusto-orange-dark: #c74a00;
   --color-gusto-navy: #1e2a5a;
   --color-gusto-slate: #2b3445;
   --font-sans: var(--font-poppins);
