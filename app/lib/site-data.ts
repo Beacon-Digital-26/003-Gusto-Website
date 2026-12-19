@@ -53,9 +53,8 @@ export const products: {
   large?: boolean;
   // Regular (not flash-sale) price per roll in RM, from the Gusto Shopee
   // listing on 20 Dec 2026. Products without a price get no `offers` in the
-  // structured data, so keep these in step with Shopee. S and L prices were
-  // given by Lengzai on 20 Dec 2026; XL only showed a "Shopee Lagi Murah"
-  // promo price (RM0.02), so it is left out until the regular price is known.
+  // structured data, so keep these in step with Shopee. S, L and XL prices
+  // were given by Lengzai on 20 Dec 2026 (Shopee itself showed promo prices).
   price?: number;
   // false when the size is sold out on Shopee (structured data says OutOfStock).
   inStock?: boolean;
@@ -67,6 +66,7 @@ export const products: {
     size: "XL",
     dimensions: "32 x 39 inch",
     bagsPerRoll: 15,
+    price: 7.1,
     image: "/images/xl-product.png",
     imageClassName: "object-contain",
     frameClassName: "aspect-[438/311]",
