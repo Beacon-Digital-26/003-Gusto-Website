@@ -108,7 +108,7 @@ const jsonLd = {
             url: site.shopeeProductUrl,
             price: product.price.toFixed(2),
             priceCurrency: "MYR",
-            availability: "https://schema.org/InStock",
+            availability: product.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
             seller: { "@id": organizationId },
           },

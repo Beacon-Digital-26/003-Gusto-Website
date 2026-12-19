@@ -51,14 +51,18 @@ export const products: {
   imageClassName?: string;
   frameClassName?: string;
   large?: boolean;
-  // Price per roll in RM, copied from the Gusto Shopee listing. Products
-  // without a price get no `offers` in the structured data, so keep these
-  // in step with Shopee.
+  // Regular (not flash-sale) price per roll in RM, from the Gusto Shopee
+  // listing on 20 Dec 2026. Products without a price get no `offers` in the
+  // structured data, so keep these in step with Shopee. S and XL only showed
+  // "Shopee Lagi Murah" promo prices (RM0.00 / RM0.02), so they are left out
+  // until the regular price is known.
   price?: number;
+  // false when the size is sold out on Shopee (structured data says OutOfStock).
+  inStock?: boolean;
 }[] = [
   { size: "S", dimensions: "19 x 22 inch", bagsPerRoll: 20, image: "/images/s-product.png" },
-  { size: "M", dimensions: "22 x 34 inch", bagsPerRoll: 20, image: "/images/m-product.png", imageClassName: "object-cover scale-[1.12]" },
-  { size: "L", dimensions: "28 x 35 inch", bagsPerRoll: 20, image: "/images/l-product.png", imageClassName: "object-cover scale-[1.12]" },
+  { size: "M", dimensions: "22 x 34 inch", bagsPerRoll: 20, image: "/images/m-product.png", imageClassName: "object-cover scale-[1.12]", price: 3.72 },
+  { size: "L", dimensions: "28 x 35 inch", bagsPerRoll: 20, image: "/images/l-product.png", imageClassName: "object-cover scale-[1.12]", price: 5.7, inStock: false },
   {
     size: "XL",
     dimensions: "32 x 39 inch",
@@ -72,6 +76,7 @@ export const products: {
     size: "XXL",
     dimensions: "36 x 48 inch",
     bagsPerRoll: 10,
+    price: 8.39,
     image: "/images/xxl-product.png",
     imageClassName: "object-contain",
     frameClassName: "aspect-[438/311]",
