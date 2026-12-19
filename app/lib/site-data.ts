@@ -232,7 +232,7 @@ export const contact = {
   phoneHref: "tel:+60129225233",
   email: "henghengplastictrading@gmail.com",
   hqAddress:
-    "No. 2, 2A, 3, 3A, 4, 4A, 6 Lot 5440,\nPersimpangan, Jalan Taman Jeliti,\nTandop, 05400 Alor Setar,\nKedah",
+    "No. 2, 2A, 3, 3A, 4, 4A, 6 Lot 5440,\nPersimpangan, Jalan Lencong Barat,\nTandop, 05400 Alor Setar,\nKedah",
 };
 
 export const socials: { label: string; href: string; icon: IconComponent }[] = [
@@ -260,7 +260,7 @@ export const locations: Location[] = [
     branch: "Headquarters",
     address: contact.hqAddress,
     streetAddress:
-      "No. 2, 2A, 3, 3A, 4, 4A, 6 Lot 5440, Persimpangan, Jalan Taman Jeliti, Tandop",
+      "No. 2, 2A, 3, 3A, 4, 4A, 6 Lot 5440, Persimpangan, Jalan Lencong Barat, Tandop",
     locality: "Alor Setar",
     postalCode: "05400",
   },
