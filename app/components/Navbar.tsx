@@ -130,7 +130,8 @@ export function Navbar() {
         aria-label="Primary"
       >
         {navLinks.map((link) => {
-          const isActive = activeSection === link.id;
+          // Sections only exist on the home page; on a guide page no link is current.
+          const isActive = pathname === "/" && activeSection === link.id;
           return (
             <Link
               key={link.id}

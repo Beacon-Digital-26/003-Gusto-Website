@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "./Reveal";
-import { businessHours, contact, footerSocials } from "../lib/site-data";
+import { businessHours, contact, footerSocials, guidePages } from "../lib/site-data";
 
 const footerLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/#about" },
   { label: "Products", href: "/#products" },
   { label: "Contact Us", href: "/#contact" },
+  { label: "Heavy Duty Guide", href: guidePages.en },
+  { label: "Plastik Sampah Tebal", href: guidePages.ms, lang: "ms" },
 ];
 
 function FooterNav() {
@@ -23,6 +25,8 @@ function FooterNav() {
             <li key={link.href}>
               <Link
                 href={link.href}
+                lang={link.lang}
+                hrefLang={link.lang ? "ms-MY" : undefined}
                 className={`transition-colors hover:text-gusto-orange ${
                   isHighlighted
                     ? "font-semibold text-gusto-orange underline decoration-2 underline-offset-4"

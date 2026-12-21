@@ -34,6 +34,13 @@ export const site = {
   instagramUrl: "https://www.instagram.com/henghengplastictrading/",
 };
 
+// Guide pages that target "heavy duty garbage bag" searches, in English and
+// Malay. Each one lists the other as its language alternate (hreflang).
+export const guidePages = {
+  en: "/heavy-duty-garbage-bag",
+  ms: "/plastik-sampah-tebal",
+} as const;
+
 // Drop files into /public/images and set the paths here, e.g. "/images/logo.png".
 export const images = {
   logo: "/images/logo.png",

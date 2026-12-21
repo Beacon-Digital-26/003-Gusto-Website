@@ -7,9 +7,10 @@ import {
   site,
 } from "../lib/site-data";
 
-const absolute = (path: string) => new URL(path, site.url).toString();
+export const absolute = (path: string) => new URL(path, site.url).toString();
 
-const organizationId = `${site.url}/#organization`;
+export const organizationId = `${site.url}/#organization`;
+export const websiteId = `${site.url}/#website`;
 
 function postalAddress(location: (typeof locations)[number]) {
   return {
@@ -23,6 +24,40 @@ function postalAddress(location: (typeof locations)[number]) {
 }
 
 const [headquarters, ...branches] = locations;
+
+// The Gusto Pro sizes with their Shopee prices. Shared by the home page and
+// the guide pages, so every page describes the products the same way.
+export const productGroupJsonLd = {
+  "@type": "ProductGroup",
+  "@id": `${site.url}/#products`,
+  name: "Gusto Pro Heavy Duty Garbage Bag",
+  description:
+    "3-layer co-extruded heavy duty garbage bag (plastik sampah). Holds up to 35KG, water resistant and leak-proof.",
+  url: `${site.url}/#products`,
+  image: absolute(images.heroProduct),
+  brand: { "@type": "Brand", name: site.name },
+  manufacturer: { "@id": organizationId },
+  variesBy: "https://schema.org/size",
+  hasVariant: products.map((product) => ({
+    "@type": "Product",
+    name: `Gusto Pro Heavy Duty Garbage Bag - Size ${product.size} (${product.dimensions})`,
+    size: product.size,
+    description: `Size ${product.size}, ${product.dimensions}, ${product.bagsPerRoll} bags per roll.`,
+    ...(product.image && { image: absolute(product.image) }),
+    brand: { "@type": "Brand", name: site.name },
+    ...(product.price !== undefined && {
+      offers: {
+        "@type": "Offer",
+        url: site.shopeeProductUrl,
+        price: product.price.toFixed(2),
+        priceCurrency: "MYR",
+        availability: product.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
+        seller: { "@id": organizationId },
+      },
+    }),
+  })),
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -49,7 +84,7 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": `${site.url}/#website`,
+      "@id": websiteId,
       url: site.url,
       name: site.name,
       description: site.description,
@@ -84,47 +119,22 @@ const jsonLd = {
       address: postalAddress(branch),
       parentOrganization: { "@id": organizationId },
     })),
-    {
-      "@type": "ProductGroup",
-      "@id": `${site.url}/#products`,
-      name: "Gusto Pro Heavy Duty Garbage Bag",
-      description:
-        "3-layer co-extruded heavy duty garbage bag (plastik sampah). Holds up to 35KG, water resistant and leak-proof.",
-      url: `${site.url}/#products`,
-      image: absolute(images.heroProduct),
-      brand: { "@type": "Brand", name: site.name },
-      manufacturer: { "@id": organizationId },
-      variesBy: "https://schema.org/size",
-      hasVariant: products.map((product) => ({
-        "@type": "Product",
-        name: `Gusto Pro Heavy Duty Garbage Bag - Size ${product.size} (${product.dimensions})`,
-        size: product.size,
-        description: `Size ${product.size}, ${product.dimensions}, ${product.bagsPerRoll} bags per roll.`,
-        ...(product.image && { image: absolute(product.image) }),
-        brand: { "@type": "Brand", name: site.name },
-        ...(product.price !== undefined && {
-          offers: {
-            "@type": "Offer",
-            url: site.shopeeProductUrl,
-            price: product.price.toFixed(2),
-            priceCurrency: "MYR",
-            availability: product.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-            itemCondition: "https://schema.org/NewCondition",
-            seller: { "@id": organizationId },
-          },
-        }),
-      })),
-    },
+    productGroupJsonLd,
   ],
 };
 
-export function StructuredData() {
+/** Writes any schema.org object as a JSON-LD script tag. */
+export function JsonLd({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
       }}
     />
   );
+}
+
+export function StructuredData() {
+  return <JsonLd data={jsonLd} />;
 }

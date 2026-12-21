@@ -3,7 +3,7 @@ import { ArrowRightIcon } from "../Icons";
 import { ImageSlot } from "../ImageSlot";
 import { Reveal } from "../Reveal";
 import { TestimonialsCarousel } from "../TestimonialsCarousel";
-import { products, site, testimonials } from "../../lib/site-data";
+import { guidePages, products, site, testimonials } from "../../lib/site-data";
 
 export function ProductsSection() {
   return (
@@ -23,6 +23,24 @@ function Products() {
       >
         Products
       </Reveal>
+      <p className="mx-auto mt-6 max-w-xl text-center text-sm leading-relaxed text-gusto-slate/80">
+        Not sure which size fits your bin? Read our{" "}
+        <Link
+          href={guidePages.en}
+          className="font-semibold text-gusto-orange-dark underline underline-offset-4"
+        >
+          heavy duty garbage bag guide
+        </Link>{" "}
+        &middot;{" "}
+        <Link
+          href={guidePages.ms}
+          hrefLang="ms-MY"
+          lang="ms"
+          className="font-semibold text-gusto-orange-dark underline underline-offset-4"
+        >
+          panduan plastik sampah tebal
+        </Link>
+      </p>
       <ul className="mx-auto mt-12 flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-12">
         {products.map((product, index) => (
           <Reveal
