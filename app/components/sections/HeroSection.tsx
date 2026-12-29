@@ -43,9 +43,6 @@ function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-32 pt-[75px] sm:px-8 lg:px-10 md:grid-cols-2 md:pb-40 md:pt-[91px]">
         <Reveal className="relative z-10 md:col-start-1 xl:-ml-[50px]">
           <h1 className="font-display text-6xl leading-[90px] text-white uppercase sm:text-7xl lg:text-8xl xl:text-[7.5rem]">
-            <span className="mb-4 block font-wide text-xs font-semibold leading-snug tracking-[0.14em] sm:text-sm xl:text-base">
-              Gusto Pro Heavy Duty Garbage Bags
-            </span>
             Trash
             <br />
             Bag
