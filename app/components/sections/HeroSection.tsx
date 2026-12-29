@@ -31,7 +31,9 @@ function Hero() {
         className="font-display pointer-events-none absolute inset-y-0 right-0 flex select-none flex-col justify-center pr-[2vw] text-right text-[233px] leading-[0.85] md:text-[160px] lg:text-[233px] tracking-[14%] text-white/15"
       >
         <span>GUSTO</span>
-        <span>PRO</span>
+        <span>
+          PRO<sup className="-top-[1.3em] text-[0.35em] tracking-normal">™</sup>
+        </span>
       </div>
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-32 pt-[75px] sm:px-8 lg:px-10 md:grid-cols-2 md:pb-40 md:pt-[91px]">
@@ -60,7 +62,7 @@ function Hero() {
             href="/#products"
             className="mt-8 inline-flex h-[56px] w-[231px] items-center justify-center gap-2 rounded-full bg-gusto-orange-dark font-wide text-sm font-semibold uppercase text-white shadow-lg shadow-orange-900/20 transition hover:-translate-y-0.5 hover:bg-[#e04f00] md:text-xs lg:text-sm"
           >
-            Shop Gusto Now
+            Shop Gusto™ Now
             <ArrowRightIcon className="size-4" />
           </Link>
         </Reveal>
@@ -70,7 +72,7 @@ function Hero() {
           className="relative z-10 flex justify-center md:absolute md:right-[-4%] md:top-1/2 md:w-[min(608.24px,50vw)] md:-translate-y-[calc(50%+5px)] lg:-translate-x-[100px] md:justify-end"
         >
           <HeroRoll3D
-            alt="Gusto Pro heavy duty garbage bag roll"
+            alt="Gusto Pro™ heavy duty garbage bag roll"
             sizes="(min-width: 768px) 609px, 300px"
             className="aspect-[608.24/722.41] w-[300px] max-w-full drop-shadow-2xl md:w-[min(608.24px,50vw)]"
           />
@@ -130,7 +132,7 @@ function WhyChooseUs() {
         >
           <ImageSlot
             src={images.whyChooseUs}
-            alt="Hand holding a tied black Gusto Pro garbage bag"
+            alt="Hand holding a tied black Gusto Pro™ garbage bag"
             label="Hand holding bag image"
             sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 320px"
             className="aspect-[873/1222] w-[320px] max-w-full text-gusto-slate lg:w-[min(700px,calc(55.56vw_-_207px))] xl:w-[700px]"

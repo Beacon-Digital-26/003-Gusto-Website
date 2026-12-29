@@ -57,7 +57,7 @@ function ProductCard({
       <div className="overflow-hidden rounded-2xl bg-gradient-to-b from-zinc-100 to-zinc-200">
         <ImageSlot
           src={image}
-          alt={`Gusto Pro heavy duty garbage bag, size ${size}`}
+          alt={`Gusto Pro™ heavy duty garbage bag, size ${size}`}
           label={`Size ${size} product image`}
           sizes={
             large
@@ -85,7 +85,7 @@ function ProductCard({
         href={site.shopeeUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Buy now: Gusto Pro size ${size} garbage bags on Shopee`}
+        aria-label={`Buy now: Gusto Pro™ size ${size} garbage bags on Shopee`}
         className="mt-4 inline-flex items-center gap-2 rounded-full bg-gusto-orange px-5 py-2 font-wide text-sm font-semibold uppercase text-white shadow-md shadow-orange-900/15 transition hover:-translate-y-0.5 hover:bg-gusto-orange-dark md:text-xs lg:text-sm"
       >
         Buy Now

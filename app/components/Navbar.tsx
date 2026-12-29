@@ -96,8 +96,8 @@ export function Navbar() {
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-2 px-3 sm:h-22 sm:gap-6 sm:px-6 md:px-8 lg:px-10">
         <Link
           href="/"
-          aria-label="Gusto Pro home"
-          className="shrink-0"
+          aria-label="Gusto Pro™ home"
+          className="relative shrink-0"
           onClick={(event) => {
             setMenuOpen(false);
             scrollToTopIfHome(event);
@@ -105,12 +105,18 @@ export function Navbar() {
         >
           <Image
             src={images.logo}
-            alt="Gusto Pro"
+            alt="Gusto Pro™"
             width={259}
             height={114}
             preload
             className="h-auto w-28 sm:w-34 lg:w-40"
           />
+          <span
+            aria-hidden="true"
+            className="absolute left-full top-[22%] text-xs font-semibold leading-none text-gusto-navy lg:text-sm"
+          >
+            ™
+          </span>
         </Link>
         <button
           ref={menuButtonRef}

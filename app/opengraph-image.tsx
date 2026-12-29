@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { images } from "./lib/site-data";
 
-export const alt = "Gusto Pro heavy duty garbage bags - Trash Bag Built Tough";
+export const alt = "Gusto Pro™ heavy duty garbage bags - Trash Bag Built Tough";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,8 +29,12 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 640 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoSrc} width={260} height={114} alt="" />
+          <div style={{ display: "flex" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logoSrc} width={260} height={114} alt="" />
+            {/* Plain letters, since the OG renderer can draw ™ as an emoji. */}
+            <div style={{ marginTop: 24, fontSize: 16, fontWeight: 700 }}>TM</div>
+          </div>
           <div
             style={{
               marginTop: 32,

@@ -26,7 +26,7 @@ export function AboutSection() {
         <Reveal className="order-last aspect-[2/3] w-full max-w-xl lg:order-first">
           <ImageSlot
             src={images.aboutRolls}
-            alt="Stack of Gusto Pro heavy duty garbage bag rolls in sizes S to XXL"
+            alt="Stack of Gusto Pro™ heavy duty garbage bag rolls in sizes S to XXL"
             label="Stacked rolls image"
             sizes="(min-width: 1024px) 36rem, 100vw"
             className="h-full w-full text-gusto-slate"
@@ -39,7 +39,7 @@ export function AboutSection() {
           </h2>
           <div className="mt-6 space-y-5 text-center text-[18px] font-light leading-[1.7] text-black lg:ml-auto lg:max-w-xl lg:text-right">
             <p>
-              Gusto is a trash bag brand by{" "}
+              Gusto™ is a trash bag brand by{" "}
               <a
                 href="https://www.henghengplastic.com.my/"
                 target="_blank"
@@ -55,7 +55,7 @@ export function AboutSection() {
             <p>
               With years of experience in the plastics trade, we focus on
               quality materials, consistent sizing, and fair prices. Whether
-              you need bags for your home, shop, restaurant, or office, Gusto
+              you need bags for your home, shop, restaurant, or office, Gusto™
               has a size and thickness to fit.
             </p>
           </div>

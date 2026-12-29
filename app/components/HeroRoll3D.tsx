@@ -208,8 +208,17 @@ function mountScene(
   tilt.add(spin);
   scene.add(tilt);
 
+  // Matches Tailwind's md breakpoint, where the hero becomes two columns.
+  const desktop = window.matchMedia("(min-width: 768px)");
+
+  const scrolledDistance = () => {
+    if (desktop.matches) return window.scrollY;
+    const { top, height } = mount.getBoundingClientRect();
+    return Math.max(0, window.innerHeight / 2 - (top + height / 2));
+  };
+
   const targetAngle = () =>
-    (window.scrollY / window.innerHeight) * SPIN_PER_VIEWPORT;
+    (scrolledDistance() / window.innerHeight) * SPIN_PER_VIEWPORT;
 
   let current = targetAngle();
   let needsRender = true;

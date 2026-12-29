@@ -86,7 +86,7 @@ const jsonLd = {
     {
       "@type": "ProductGroup",
       "@id": `${site.url}/#products`,
-      name: "Gusto Pro Heavy Duty Garbage Bag",
+      name: "Gusto Pro™ Heavy Duty Garbage Bag",
       description:
         "3-layer co-extruded heavy duty garbage bag (plastik sampah). Holds up to 35KG, water resistant and leak-proof.",
       url: `${site.url}/#products`,
@@ -96,7 +96,7 @@ const jsonLd = {
       variesBy: "https://schema.org/size",
       hasVariant: products.map((product) => ({
         "@type": "Product",
-        name: `Gusto Pro Heavy Duty Garbage Bag - Size ${product.size} (${product.dimensions})`,
+        name: `Gusto Pro™ Heavy Duty Garbage Bag - Size ${product.size} (${product.dimensions})`,
         size: product.size,
         description: `Size ${product.size}, ${product.dimensions}, ${product.bagsPerRoll} bags per roll.`,
         ...(product.image && { image: absolute(product.image) }),

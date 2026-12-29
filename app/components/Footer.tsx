@@ -44,14 +44,22 @@ export function Footer() {
     <footer className="bg-[#001256] px-6 text-white sm:px-8 lg:px-10">
       <div className="grid items-start gap-x-10 gap-y-10 pb-7 pt-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_1.25fr_1fr]">
         <Reveal as="div">
-          <Image
-            src="/images/logo-footer.png"
-            alt="Gusto Pro"
-            width={777}
-            height={342}
-            unoptimized
-            className="h-auto w-[160px] max-w-full"
-          />
+          <div className="relative w-[160px] max-w-full">
+            <Image
+              src="/images/logo-footer.png"
+              alt="Gusto Pro™"
+              width={777}
+              height={342}
+              unoptimized
+              className="h-auto w-full"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute left-full top-[22%] text-sm font-semibold leading-none"
+            >
+              ™
+            </span>
+          </div>
           <address className="mt-4 max-w-[360px] whitespace-pre-line text-[13px] not-italic leading-relaxed text-white/80">
             {contact.hqAddress}
           </address>

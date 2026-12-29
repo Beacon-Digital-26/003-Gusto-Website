@@ -10,11 +10,11 @@ export type IconComponent = ComponentType<{ className?: string }>;
 
 export const site = {
   url: "https://www.gusto.com.my",
-  name: "Gusto Pro",
+  name: "Gusto Pro™",
   company: "Heng Heng Plastic Trading",
-  title: "Gusto Pro Heavy Duty Garbage Bags Malaysia | Trash Bag Built Tough",
+  title: "Gusto Pro™ Heavy Duty Garbage Bags Malaysia | Trash Bag Built Tough",
   description:
-    "Gusto Pro heavy duty 3-layer garbage bags (plastik sampah) by Heng Heng Plastic Trading, Kedah, Malaysia. Holds up to 35KG, water resistant and leak-proof. Sizes S to XXL for home, shop and commercial use.",
+    "Gusto Pro™ heavy duty 3-layer garbage bags (plastik sampah) by Heng Heng Plastic Trading, Kedah, Malaysia. Holds up to 35KG, water resistant and leak-proof. Sizes S to XXL for home, shop and commercial use.",
   keywords: [
     "Gusto Pro",
     "garbage bag Malaysia",
