@@ -60,10 +60,10 @@ export function HeroRoll3D({ alt, sizes, className = "" }: HeroRoll3DProps) {
   }, []);
 
   return (
-    <div role="img" aria-label={alt} className={`relative ${className}`}>
+    <div className={`relative ${className}`}>
       <Image
         src={images.heroProduct}
-        alt=""
+        alt={alt}
         fill
         sizes={sizes}
         preload

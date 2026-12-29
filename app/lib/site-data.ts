@@ -28,6 +28,9 @@ export const site = {
     "Heng Heng Plastic Trading",
   ],
   shopeeUrl: "https://my.shp.ee/FnGHdEFP",
+  // Full Shopee listing address (the short link above redirects here). Used as
+  // the offer URL in the Product structured data.
+  shopeeProductUrl: "https://shopee.com.my/product/243918069/7049730518",
   instagramUrl: "https://www.instagram.com/henghengplastictrading/",
 };
 
@@ -48,14 +51,22 @@ export const products: {
   imageClassName?: string;
   frameClassName?: string;
   large?: boolean;
+  // Regular (not flash-sale) price per roll in RM, from the Gusto Shopee
+  // listing on 20 Dec 2026. Products without a price get no `offers` in the
+  // structured data, so keep these in step with Shopee. S, L and XL prices
+  // were given by Lengzai on 20 Dec 2026 (Shopee itself showed promo prices).
+  price?: number;
+  // false when the size is sold out on Shopee (structured data says OutOfStock).
+  inStock?: boolean;
 }[] = [
-  { size: "S", dimensions: "19 x 22 inch", bagsPerRoll: 20, image: "/images/s-product.png" },
-  { size: "M", dimensions: "22 x 34 inch", bagsPerRoll: 20, image: "/images/m-product.png", imageClassName: "object-cover scale-[1.12]" },
-  { size: "L", dimensions: "28 x 35 inch", bagsPerRoll: 20, image: "/images/l-product.png", imageClassName: "object-cover scale-[1.12]" },
+  { size: "S", dimensions: "19 x 22 inch", bagsPerRoll: 20, image: "/images/s-product.png", price: 3.3 },
+  { size: "M", dimensions: "22 x 34 inch", bagsPerRoll: 20, image: "/images/m-product.png", imageClassName: "object-cover scale-[1.12]", price: 3.72 },
+  { size: "L", dimensions: "28 x 35 inch", bagsPerRoll: 20, image: "/images/l-product.png", imageClassName: "object-cover scale-[1.12]", price: 6.55, inStock: false },
   {
     size: "XL",
     dimensions: "32 x 39 inch",
     bagsPerRoll: 15,
+    price: 7.1,
     image: "/images/xl-product.png",
     imageClassName: "object-contain",
     frameClassName: "aspect-[438/311]",
@@ -65,6 +76,7 @@ export const products: {
     size: "XXL",
     dimensions: "36 x 48 inch",
     bagsPerRoll: 10,
+    price: 8.39,
     image: "/images/xxl-product.png",
     imageClassName: "object-contain",
     frameClassName: "aspect-[438/311]",
@@ -282,8 +294,20 @@ export const locations: Location[] = [
   },
 ];
 
-export const businessHours = [
-  { day: "Mon - Fri", hours: "8:30 AM - 5:30 PM" },
-  { day: "Sat", hours: "8:30 AM - 1:00 PM" },
-  { day: "Sun & PH", hours: "Closed" },
-];
+// Matches the Heng Heng HQ Google Business Profile (open daily). Keep
+// `openingHours` below in step: it feeds the LocalBusiness JSON-LD.
+export const businessHours = [{ day: "Mon - Sun", hours: "9:00 AM - 5:45 PM" }];
+
+export const openingHours = {
+  days: [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+  ],
+  opens: "09:00",
+  closes: "17:45",
+};

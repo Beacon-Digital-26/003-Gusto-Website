@@ -47,8 +47,8 @@ export function ContactSection() {
             Get in Touch
           </h3>
           <p className="mt-3 max-w-sm text-sm text-gusto-slate/80">
-            Our team of engineering experts is ready to assist you. Reach out
-            to us via any of the channels below.
+            Not sure which size fits your bin? Our team is ready to help.
+            Reach out to us via any of the channels below.
           </p>
 
           <ul className="mt-8 space-y-6">

@@ -142,6 +142,7 @@ export function TestimonialsCarousel({
               className="flex snap-center flex-col rounded-2xl border border-black/5 bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.05)]"
             >
               <div
+                role="img"
                 className="flex gap-0.5 text-gusto-orange"
                 aria-label="5 out of 5 stars"
               >
@@ -156,7 +157,7 @@ export function TestimonialsCarousel({
                 <p className="text-sm font-bold text-gusto-slate">
                   {testimonial.name}
                 </p>
-                <p className="text-[11px] text-gusto-slate/60">
+                <p className="text-[11px] text-gusto-slate/75">
                   {testimonial.role}
                 </p>
               </footer>
